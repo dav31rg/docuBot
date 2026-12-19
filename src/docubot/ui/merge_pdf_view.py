@@ -77,7 +77,8 @@ class MergePdfView(ttk.Frame):
 
     def _add_files(self) -> None:
         paths = filedialog.askopenfilenames(
-            title="Select PDF files", filetypes=(("PDF files", "*.pdf"),)
+            title="Select PDF files",
+            filetypes=(("PDF files", ("*.pdf", "*.PDF")),),
         )
         for path in paths:
             candidate = Path(path)
@@ -111,7 +112,7 @@ class MergePdfView(ttk.Frame):
         path = filedialog.asksaveasfilename(
             title="Save merged PDF",
             defaultextension=".pdf",
-            filetypes=(("PDF files", "*.pdf"),),
+            filetypes=(("PDF files", ("*.pdf", "*.PDF")),),
         )
         if path:
             self._output_path.set(path)
