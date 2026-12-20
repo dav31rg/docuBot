@@ -1,8 +1,6 @@
 # DocuBot
 
-DocuBot es una aplicación de escritorio en Python para tareas básicas de gestión
-de documentos PDF. La interfaz está construida con Tkinter y las operaciones PDF
-con `pypdf`.
+DocuBot es una aplicación de escritorio desarrollada en Python para la gestión básica de documentos PDF. Cuenta con una interfaz gráfica construida con Tkinter y utiliza `pypdf` para procesar los documentos.
 
 ## Funciones
 
@@ -16,62 +14,119 @@ con `pypdf`.
 ### Extract PDF Pages
 
 - Abre un PDF e indica su nombre y el total de páginas.
-- Permite elegir páginas en la lista o escribir rangos.
+- Permite elegir páginas individualmente o escribir rangos.
 - Acepta expresiones como `1,3,5`, `1-5` y `1,3,5-8,12`.
-- Los números de página que muestra la aplicación empiezan en 1. El archivo
-  resultante mantiene el orden original del documento.
-- Indica cuántas páginas están seleccionadas y permite elegir el archivo de
-  salida.
+- Los números de página empiezan en 1.
+- El archivo resultante mantiene el orden original del documento.
+- Indica cuántas páginas están seleccionadas y permite elegir el archivo de salida.
 
-Los selectores aceptan extensiones `.pdf` y `.PDF`. Ambas herramientas evitan
-reemplazar el documento de entrada. Los PDF que requieren una contraseña no se
-procesan.
+Los selectores aceptan extensiones `.pdf` y `.PDF`. Ambas herramientas evitan reemplazar el documento de entrada. Los PDF que requieren una contraseña no se procesan.
 
-## Requisitos
+## Descargar para Windows
+
+Puedes descargar la versión ejecutable de DocuBot desde GitHub Releases.
+
+**[Descargar DocuBot v1.0.0](https://github.com/dav31rg/docuBot/releases/tag/v1.0.0)**
+
+1. Accede a la página de Releases.
+2. Descarga `DocuBot.exe` desde la sección Assets.
+3. Ejecuta el archivo para abrir la aplicación.
+
+No necesitas instalar Python ni configurar dependencias para utilizar esta versión.
+
+> Nota: Windows puede mostrar una advertencia de seguridad porque el ejecutable no cuenta con una firma digital. Descarga el archivo únicamente desde el repositorio oficial de DocuBot.
+
+## Requisitos para desarrollo
 
 - Python 3.12 o compatible.
 - Tkinter disponible en el entorno de Python.
-- `pypdf` para ejecutar la aplicación.
-- `pytest` y Ruff para pruebas y análisis de código.
+- `pypdf` para procesar documentos PDF.
+- `pytest` para ejecutar pruebas.
+- Ruff para análisis de código.
+- PyInstaller para generar el ejecutable de Windows.
 
-El proyecto utiliza el entorno virtual existente `.venv` en la raíz. No crees
-otro entorno ni instales paquetes globalmente. Como `pyproject.toml` todavía no
-define dependencias, instálalas dentro del entorno existente si hace falta:
+## Configuración del entorno de desarrollo
+
+Clona el repositorio:
 
 ```bash
+git clone https://github.com/dav31rg/docuBot.git
+cd docuBot
+```
+
+Crea un entorno virtual:
+
+### Windows (PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### Linux / WSL
+
+```bash
+python -m venv .venv
 source .venv/bin/activate
-python -m pip install pypdf pytest ruff
 ```
 
-Comprueba que se usa el intérprete del proyecto:
+Instala las dependencias del proyecto:
 
 ```bash
-which python
-python --version
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
 ```
-
-La ruta de `python` debe apuntar a `docuBot/.venv/bin/python`.
 
 ## Ejecutar la aplicación
 
-Desde la raíz del repositorio y con `.venv` activado:
+Desde la raíz del repositorio y con el entorno virtual activado:
+
+```bash
+python -m docubot.main
+```
+
+Si ejecutas el proyecto directamente desde el código fuente sin instalar el paquete:
 
 ```bash
 PYTHONPATH=src python -m docubot.main
 ```
 
-DocuBot abre una ventana con las pestañas **Merge PDF** y **Extract PDF Pages**.
 En WSL se necesita un entorno gráfico compatible con Tkinter, como WSLg.
 
-## Ejecutar las pruebas y Ruff
+## Ejecutar las pruebas
 
 ```bash
-source .venv/bin/activate
-PYTHONPATH=src python -m pytest tests -q
+python -m pytest tests -q
+```
+
+Las pruebas utilizan archivos temporales y no requieren abrir la interfaz gráfica.
+
+## Análisis de código
+
+Ejecuta Ruff para verificar el código:
+
+```bash
 ruff check src tests
 ```
 
-Las pruebas usan archivos temporales y no abren la interfaz gráfica.
+## Generar el ejecutable de Windows
+
+Para generar una versión independiente de DocuBot, utiliza PyInstaller desde Windows.
+
+Desde PowerShell, en la raíz del repositorio y con el entorno virtual activado:
+
+```powershell
+pyinstaller --clean --noconfirm --onefile --windowed --name DocuBot --paths src src\docubot\main.py
+```
+
+El ejecutable se generará en:
+
+```text
+dist/
+└── DocuBot.exe
+```
+
+**Importante:** PyInstaller debe ejecutarse en Windows para generar un ejecutable `.exe`. Si se ejecuta desde Linux o WSL, generará un ejecutable para Linux.
 
 ## Estructura del proyecto
 
@@ -90,5 +145,13 @@ tests/unit/modules/
 └── extract_pdf_pages/              # Pruebas del servicio de extracción
 ```
 
-Cada servicio procesa PDF sin depender de Tkinter, de modo que la lógica puede
-probarse directamente con pytest.
+Cada servicio procesa PDF sin depender de Tkinter, de modo que la lógica puede probarse directamente con pytest.
+
+## Tecnologías utilizadas
+
+- **Lenguaje:** Python
+- **Interfaz gráfica:** Tkinter
+- **Procesamiento PDF:** pypdf
+- **Pruebas:** pytest
+- **Análisis de código:** Ruff
+- **Empaquetado:** PyInstaller
